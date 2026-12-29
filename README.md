@@ -17,7 +17,7 @@ I found the problem, wrote the requirements, own the backlog and ship it, with C
 | Status | Pilot with growers and a first exporter, Western Cape |
 | Backlog | 171 issues closed, 82 open, with dated milestones (29 December 2026) |
 | Delivery | 261 pull requests merged, 126 database migrations (29 December 2026) |
-| Quality | 1,768 unit tests, 1,334 browser tests and 95 database rule suites, run on every change |
+| Quality | 1,772 unit tests, 1,407 browser tests and 95 database rule suites, run on every change |
 | Design | A brand library with design tokens, 21 growth-stage drawings and a Figma mirror: [Feno Design](https://github.com/Inzicht-Analytics/feno-design) |
 
 <p>
@@ -150,6 +150,7 @@ Privacy lives in the database, not only the screens: every table has row-level s
 | Ready for pilot | 13 Nov 2026 |
 | Feno Ops | 30 Nov 2026 |
 | Pilot | 18 Dec 2026 |
+| Passport v1 | 4 Jan 2027 |
 | Launch | 26 Jan 2027 |
 | 2027 harvest | 28 May 2027 |
 | 2027/28 season ready | 31 Aug 2027 |
