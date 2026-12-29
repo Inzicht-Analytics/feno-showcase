@@ -6,7 +6,7 @@ Feno helps fig and pomegranate growers in the Western Cape record their season, 
 
 | Module | Who it is for | What it does |
 | --- | --- | --- |
-| **Feno Diary** | Growers and farm workers | Log growth stages, sprays, fertiliser, irrigation, pruning, pest counts and harvests per block, offline in the orchard, in English and Afrikaans |
+| **Feno Diary** | Growers and farm workers | Log growth stages, sprays, fertiliser, irrigation, pruning, orchard work, pollination, pest counts, lab results and harvests per block, offline in the orchard, in English and Afrikaans |
 | **Feno Forecasting** | Growers | Turns the diary and each farm's weather into heat units and a harvest forecast per block: how much, when, and which weeks, with the reasons in plain words |
 | **Feno Ops** | Export companies | Shows the farms that chose to share, with the forecast, totals per variety and week, so buyers and shipping are ready before picking |
 
@@ -15,9 +15,9 @@ I found the problem, wrote the requirements, own the backlog and ship it, with C
 | | |
 | --- | --- |
 | Status | Pilot with growers and a first exporter, Western Cape |
-| Backlog | 86 issues closed, 109 open, 7 dated milestones |
-| Delivery | 122 pull requests merged, 50 database migrations |
-| Quality | 611 unit tests, 302 browser tests and 33 database rule suites, run on every change |
+| Backlog | 171 issues closed, 82 open, with dated milestones (29 December 2026) |
+| Delivery | 261 pull requests merged, 126 database migrations (29 December 2026) |
+| Quality | 1,768 unit tests, 1,334 browser tests and 95 database rule suites, run on every change |
 | Design | A brand library with design tokens, 21 growth-stage drawings and a Figma mirror: [Feno Design](https://github.com/Inzicht-Analytics/feno-design) |
 
 <p>
@@ -42,17 +42,19 @@ flowchart LR
 
 The record growers own. Every entry saves on the phone first and sends exactly once when signal returns. Entries can be corrected, every change is kept in a history owners can restore from, and the whole record downloads as Excel or CSV.
 
+Beside the diary, **Feno Facts** is a shared library of fig and pomegranate know-how: growers and exporter staff post facts, questions and answers, with photos and sources.
+
 ### Feno Forecasting
 
 Growers never type weather. Feno fetches it for every farm and adds up **heat units** (growing degree days) from 1 July, shown beside each stage and against last season on the same day.
 
 From that, Feno forecasts each block's harvest:
 
-- **How much:** last season's kilograms, adjusted by the latest quick *crop check* (much less to much more), or fruit per tree × trees × fruit weight when counted.
+- **How much:** last season's kilograms, adjusted by the latest quick *harvest check* (much less to much more), or fruit per tree × trees × fruit weight when counted.
 - **When:** last season's first pick, moved by how far ahead or behind this season is, by matching stages or heat units.
 - **Which weeks:** last season's harvest curve from that first pick.
 
-The grower sees the reasons in plain words and confirms the forecast as their own estimate in one tap. *Things to watch* on Home turns the weather forecast and the diary into reminders, never spray advice.
+The grower sees a likely range, the reasons in plain words and what changed since last week, and confirms the forecast as their own estimate in one tap. *Things to watch* on Home turns the weather forecast and the diary into reminders, never spray advice.
 
 **Next:** stage forecasts from heat units, and a first pest alert from degree-day models.
 
@@ -107,7 +109,7 @@ flowchart LR
   subgraph Supabase["Supabase"]
     Auth["Sign-in<br/>invite-only pilot"]
     DB[("Postgres<br/>row-level security")]
-    Files[("Photo storage")]
+    Files[("Photo and file storage")]
   end
   Vercel["Vercel hosting"]
   Weather["Open-Meteo weather"]
@@ -120,6 +122,7 @@ flowchart LR
   PWA --> DB
   PWA --> Files
   PWA --> Weather
+  DB --> Weather
   PWA --> Sentry
   PWA --> Amp
   CI --> DB
@@ -150,6 +153,7 @@ Privacy lives in the database, not only the screens: every table has row-level s
 | Launch | 26 Jan 2027 |
 | 2027 harvest | 28 May 2027 |
 | 2027/28 season ready | 31 Aug 2027 |
+| Beyond 2027/28 | 30 Jun 2028 |
 
 Next up in Feno Forecasting: stage forecasts and a first pest alert.
 
